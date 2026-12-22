@@ -133,7 +133,12 @@ class PipefyClient:
             )
         except PipefyUpstreamError as exc:
             errors = exc.details.get("graphql_errors") or []
-            if any("not found" in msg.lower() for msg in errors):
+            not_found_markers = ("not found", "não encontrado", "acesso negado", "permission")
+            if any(
+                marker in msg.lower()
+                for msg in errors
+                for marker in not_found_markers
+            ):
                 return None
             raise
         return data.get("card")

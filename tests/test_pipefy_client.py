@@ -131,10 +131,16 @@ async def test_client_crud_operations_and_list_pagination() -> None:
 async def test_client_get_card_found_and_not_found() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content.decode("utf-8"))
-        if body["variables"]["cardId"] == "404":
+        card_id = body["variables"]["cardId"]
+        if card_id == "404":
             return httpx.Response(
                 200,
                 json={"data": None, "errors": [{"message": "Card not found"}]},
+            )
+        if card_id == "403":
+            return httpx.Response(
+                200,
+                json={"data": None, "errors": [{"message": "Acesso negado"}]},
             )
         return httpx.Response(200, json={"data": {"card": {"id": "10", "title": "Maria"}}})
 
@@ -143,6 +149,7 @@ async def test_client_get_card_found_and_not_found() -> None:
         client = PipefyClient(http_client=http, api_url=API_URL, token="token")
         assert (await client.get_card("10"))["id"] == "10"
         assert await client.get_card("404") is None
+        assert await client.get_card("403") is None
 
 
 @pytest.mark.asyncio
