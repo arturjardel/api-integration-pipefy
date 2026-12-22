@@ -18,6 +18,15 @@ class Settings(BaseSettings):
     pipefy_api_url: str = Field(..., min_length=1, description="Endpoint GraphQL do Pipefy")
     pipefy_timeout_seconds: float = Field(..., gt=0, description="Timeout HTTP em segundos")
     pipefy_cache_ttl_seconds: int = Field(..., ge=0, description="TTL do cache em segundos")
+    cors_allow_origins: str = Field(
+        ...,
+        min_length=1,
+        description="Origens permitidas no CORS separadas por vírgula (ex: * ou URLs)",
+    )
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_allow_origins.split(",") if origin.strip()]
 
 
 @lru_cache
