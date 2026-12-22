@@ -1,0 +1,24 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Segredos locais (NUNCA versionar)
+.env
+.env.*
+!.env.example
+
+# Python / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# IDEs / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
