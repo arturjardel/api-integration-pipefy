@@ -1,13 +1,21 @@
+import os
 from collections.abc import Iterator
 from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app.dependencies import get_person_service
-from app.main import create_app
-from app.services.person_service import PersonService
-from app.settings import get_settings
+os.environ.setdefault("PIPEFY_TOKEN", "fake-token")
+os.environ.setdefault("PIPEFY_PIPE_ID", "303843596")
+os.environ.setdefault("PIPEFY_API_URL", "https://api.pipefy.com/graphql")
+os.environ.setdefault("PIPEFY_TIMEOUT_SECONDS", "5")
+os.environ.setdefault("PIPEFY_CACHE_TTL_SECONDS", "60")
+os.environ.setdefault("CORS_ALLOW_ORIGINS", "*")
+
+from app.dependencies import get_person_service  # noqa: E402
+from app.main import create_app  # noqa: E402
+from app.services.person_service import PersonService  # noqa: E402
+from app.settings import get_settings  # noqa: E402
 
 PIPE_ID = "303843596"
 OTHER_PIPE_ID = "999999999"
