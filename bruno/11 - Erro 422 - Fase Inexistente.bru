@@ -1,0 +1,17 @@
+meta {
+  name: 11 - Erro 422 - Fase Inexistente
+  type: http
+  seq: 11
+}
+
+patch {
+  url: {{base_url}}/pessoas/{{card_id}}/fase
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "destino": "Fase Inexistente"
+  }
+}

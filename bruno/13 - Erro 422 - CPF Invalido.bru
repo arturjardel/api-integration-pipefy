@@ -1,0 +1,19 @@
+meta {
+  name: 13 - Erro 422 - CPF Inválido
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{base_url}}/pessoas
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nome": "João Teste",
+    "cidade": "Fortaleza",
+    "cpf": "111.111.111-11"
+  }
+}

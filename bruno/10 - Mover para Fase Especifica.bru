@@ -1,0 +1,17 @@
+meta {
+  name: 10 - Mover para Fase Específica
+  type: http
+  seq: 10
+}
+
+patch {
+  url: {{base_url}}/pessoas/{{card_id}}/fase
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "destino": "caixa de entrada"
+  }
+}

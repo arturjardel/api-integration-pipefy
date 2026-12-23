@@ -1,0 +1,29 @@
+meta {
+  name: 04 - Cadastrar Pessoa
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/pessoas
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nome": "Maria Silva",
+    "cidade": "Fortaleza",
+    "cpf": "52998224725",
+    "data_de_nascimento": "1998-05-20",
+    "telefone": "85999999999",
+    "sexo": "Feminino",
+    "hobbies": ["Leitura", "Cinema"]
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body && res.body.id) {
+    bru.setEnvVar("card_id", String(res.body.id));
+  }
+}

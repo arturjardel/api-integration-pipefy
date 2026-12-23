@@ -1,0 +1,18 @@
+meta {
+  name: 12 - Erro 422 - Cidade Inexistente
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{base_url}}/pessoas
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nome": "João Teste",
+    "cidade": "Cidade Inexistente"
+  }
+}
