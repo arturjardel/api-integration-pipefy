@@ -14,7 +14,8 @@
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
 
 **[Swagger ao vivo (Vercel)](https://api-integration-pipefy.vercel.app/docs)** •
-**[Front-end Caso de Uso (WelcomeHub)](https://github.com/arturjardel/welcome-hub)**
+**[Demo Front-end (WelcomeHub)](https://welcomehub.arturjardel.com.br)** •
+**[Repo Front-end](https://github.com/arturjardel/welcome-hub)**
 
 </div>
 
