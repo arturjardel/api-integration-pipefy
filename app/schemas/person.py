@@ -139,3 +139,9 @@ class PipeStructureResponse(BaseModel):
     tabela_cidades_id: str | None = None
     fases: list[PhaseResponse]
     campos_formulario: list[FormFieldResponse]
+
+
+class ErrorResponse(BaseModel):
+    error: str = Field(..., examples=["card_not_found"])
+    detail: str = Field(..., examples=["Card '123456' não encontrado."])
+    details: dict[str, Any] | None = Field(default=None)
